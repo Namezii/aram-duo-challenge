@@ -1,5 +1,11 @@
 const fs=require('node:fs'),path=require('node:path')
 const {files,assets,builds}=require('./source.json')
+// Add GitHub sign-in to older exports that only offered the email form.
+const login='components/OAuthLoginButton.tsx'
+if(!files[login].includes('signInWithOAuth')){
+  files[login]=files[login].replace('return <form',`return <><button style={{...style,cursor:'pointer',marginBottom:14,fontWeight:700}} disabled={busy} onClick={async()=>{B(true);const {error}=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+import.meta.env.BASE_URL}});if(error){M(error.message);B(false)}}}>Continuer avec GitHub</button><form`).replace('</form>','</form></>').replace('Adresse courriel','Courriel du membre Supabase')
+  files['pages/login.tsx']=files['pages/login.tsx'].replace('Utilise ton adresse courriel associée au défi.','Utilise un compte GitHub dont le courriel principal correspond à celui du défi. Le lien par courriel est réservé aux membres Supabase du projet.')
+}
 for(const [name,text] of Object.entries(files)){
  if(!/^[\w./-]+$/.test(name)||name.includes('..')||name.startsWith('/')||name.startsWith('.'))throw Error(name)
  fs.mkdirSync(path.dirname(name),{recursive:true});fs.writeFileSync(name,text)
