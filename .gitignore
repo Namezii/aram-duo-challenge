@@ -1,0 +1,9 @@
+.env*
+env.json
+*.sql
+*.gz
+*.zip
+*.log
+node_modules/
+dist/
+private/
